@@ -9,4 +9,4 @@ bytemuck.workspace = true
 half.workspace = true
 rayon.workspace = true
 gguf = { path = "../gguf" }
-cudarc = { version = "0.12", features = ["cuda-12060", "driver", "nvrtc", "dynamic-linking"] }
+cudarc = { version = "0.12", default-features = false, features = ["std", "cuda-12060", "driver", "nvrtc", "dynamic-linking"] }

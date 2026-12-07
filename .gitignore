@@ -1,5 +1,6 @@
 /target
 *.pdb
 *.log
+*.gguf
 .DS_Store
 Thumbs.db
