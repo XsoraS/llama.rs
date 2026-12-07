@@ -1,0 +1,12 @@
+[package]
+name = "kernels"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+bytemuck.workspace = true
+half.workspace = true
+rayon.workspace = true
+gguf = { path = "../gguf" }
+cudarc = { version = "0.12", features = ["cuda-12060", "driver", "nvrtc"] }
