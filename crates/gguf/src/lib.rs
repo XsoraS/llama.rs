@@ -329,9 +329,12 @@ mod tests {
 
     #[test]
     fn test_inspect_next3_pro() {
-        let path = r"C:\Users\Quantum\Downloads\Next-3-Pro-Q4_K_M.gguf";
-        if !Path::new(path).exists() {
-            println!("Skipping: {} not found", path);
+        let Some(home) = std::env::home_dir() else {
+            return;
+        };
+        let path = home.join("Downloads").join("Next-3-Pro-Q4_K_M.gguf");
+        if !path.exists() {
+            println!("Skipping: {} not found", path.display());
             return;
         }
         let gguf = GgufFile::open(path).expect("Failed to open Next-3-Pro GGUF");

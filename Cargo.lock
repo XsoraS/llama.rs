@@ -725,7 +725,7 @@ dependencies = [
 
 [[package]]
 name = "engine"
-version = "0.1.0"
+version = "1.1.5"
 dependencies = [
  "anyhow",
  "cudarc",
@@ -1103,7 +1103,7 @@ dependencies = [
 
 [[package]]
 name = "gguf"
-version = "0.1.0"
+version = "1.1.5"
 dependencies = [
  "anyhow",
  "memmap2",
@@ -1682,7 +1682,7 @@ dependencies = [
 
 [[package]]
 name = "kernels"
-version = "0.1.0"
+version = "1.1.5"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -3138,7 +3138,7 @@ dependencies = [
 
 [[package]]
 name = "server"
-version = "0.1.0"
+version = "1.1.5"
 dependencies = [
  "anyhow",
  "axum",

@@ -44,8 +44,11 @@ mod tests {
 
     #[test]
     fn test_cuda_vs_cpu_q4_k_gemv_real_tensor() {
-        let path = r"C:\Users\Quantum\Downloads\Next-3-Pro-Q4_K_M.gguf";
-        if !std::path::Path::new(path).exists() {
+        let Some(home) = std::env::home_dir() else {
+            return;
+        };
+        let path = home.join("Downloads").join("Next-3-Pro-Q4_K_M.gguf");
+        if !path.exists() {
             return;
         }
         let gguf = gguf::GgufFile::open(path).unwrap();

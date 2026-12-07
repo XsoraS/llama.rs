@@ -8,12 +8,14 @@ pub mod tokenizer;
 #[cfg(test)]
 mod tests {
     use super::model_qwen35::Qwen35Engine;
-    use std::path::Path;
 
     #[test]
     fn test_engine_load_and_tokenizer() {
-        let path = r"C:\Users\Quantum\Downloads\Next-3-Pro-Q4_K_M.gguf";
-        if !Path::new(path).exists() {
+        let Some(home) = std::env::home_dir() else {
+            return;
+        };
+        let path = home.join("Downloads").join("Next-3-Pro-Q4_K_M.gguf");
+        if !path.exists() {
             return;
         }
         let engine = Qwen35Engine::load(path, 32768).expect("Failed to load engine");
